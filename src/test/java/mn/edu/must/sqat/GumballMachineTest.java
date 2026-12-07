@@ -87,6 +87,15 @@ class GumballMachineTest {
     }
 
     @Test
+    void regressionLastGumballMustClearCoinFlag() {
+        GumballMachine machine = new GumballMachine(1);
+        assertTrue(machine.insertCoin());
+        assertTrue(machine.turnCrank());
+        assertEquals(GumballMachine.State.SOLD_OUT, machine.getState());
+        assertFalse(machine.hasCoin(), "The final vend must clear the coin flag");
+    }
+
+    @Test
     void readyRefillAddsGumballsAndKeepsReadyState() {
         GumballMachine machine = readyMachine(2);
         assertTrue(machine.refill(3));

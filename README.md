@@ -2,7 +2,30 @@
 
 F.CSA313 — Программ хангамжийн чанарын баталгаа ба тест (2026)
 
-> Тайланг лабораторийн ажлын явцын commit-үүдтэй хамт шинэчилнэ.
+**Оюутан:** Б. Энхбаяр  
+**Оюутны код:** B232270018
+
+### Орчны хувилбарын гаралт
+
+`java -version`:
+
+```text
+openjdk version "17.0.20.1" 2026-08-18
+OpenJDK Runtime Environment Temurin-17.0.20.1+1
+OpenJDK 64-Bit Server VM Temurin-17.0.20.1+1 (mixed mode, sharing)
+```
+
+`mvn -version`:
+
+```text
+Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
+Maven home: C:\Program Files\apache-maven-3.9.15
+Java version: 21.0.5, vendor: Eclipse Adoptium, runtime: C:\Program Files\Eclipse Adoptium\jdk-21.0.5.11-hotspot
+Default locale: en_US, platform encoding: UTF-8
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+```
+
+Энэ орчинд `java -version` ба Maven-ийн ашиглаж буй Java хувилбар өөр байгааг дээрх гаралт харуулж байна.
 
 ## A. FSM диаграм
 
@@ -57,3 +80,9 @@ stateDiagram-v2
 `ExplorerTest` нь `[insertCoin, ejectCoin, turnCrank, refill(2)]` дөрвөн event-ийн 0–5 урттай бүх дарааллыг эхний бохины `[0, 1, 3]` тоо тус бүрээр шинжилсэн. `results/checker-bug.txt`-д **4095 гүйцэтгэл**, **196 инвариант зөрчсөн дараалал** гэж бүрэн хайлтын дүн гарсан. Хамгийн богино сөрөг жишээ: эхний бохь `1`, дараалал `[insertCoin, turnCrank]`, зөрчил `I3 (hasCoin iff state == READY)`.
 
 B хэсгийн тестүүд энэ жишээг алдсан. Тэд READY-с сүүлийн бохийг гаргахад `SOLD_OUT`, бохины үлдэгдэл 0, гаргасан бохины тоо 1 болсныг шалгасан ч `hasCoin` худал болсон эсэхийг шалгаагүй. Тэгэхээр шилжилтийн сонгосон үр дүн зөв байсан ч төлөв ба өгөгдлийн талбарын холбоо зөрчигдөхийг ерөнхий инвариантын хайлт илрүүлэв.
+
+## D. Алдааг засах
+
+### D1. Регресс тест, засварын өмнө
+
+`regressionLastGumballMustClearCoinFlag` нь сөрөг жишээг JUnit тестээр давтаж, сүүлийн бохийг гаргасны дараа `hasCoin == false` байх ёстойг шалгана. Засвар хийхээс өмнөх `results/mvn-test-regression-red.txt` гаралт: **17 тест, 1 failure**; assertion нь `expected: <false> but was: <true>` гэж унасан.
