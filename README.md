@@ -29,3 +29,25 @@ stateDiagram-v2
 ```
 
 `refill(n <= 0)` аль ч төлөвт `false` буцааж, машиныг өөрчлөхгүй. Диаграм дахь үндсэн шилжилтүүд 13, эхлэлийн шилжилтүүд 2 байна. READY төлөвөөс `turnCrank`-ийн хоёр guard нь хоёр тусдаа шилжилт.
+
+## B. Шилжилтийн тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---:|---|---|---|---|---|
+| 1 | Эхлэл | `new GumballMachine(3)` | `n > 0` | IDLE | `constructorWithGumballsStartsIdle` |
+| 2 | Эхлэл | `new GumballMachine(0)` | `n == 0` | SOLD_OUT | `constructorWithoutGumballsStartsSoldOut` |
+| 3 | IDLE | `insertCoin` | — | READY | `idleInsertCoinMovesToReady` |
+| 4 | IDLE | `ejectCoin` | — | IDLE | `idleEjectCoinIsIgnored` |
+| 5 | IDLE | `turnCrank` | — | IDLE | `idleTurnCrankIsIgnored` |
+| 6 | IDLE | `refill(n)` | `n > 0` | IDLE | `idleRefillAddsGumballs` |
+| 7 | READY | `insertCoin` | — | READY | `readyInsertCoinReturnsExtraCoin` |
+| 8 | READY | `ejectCoin` | — | IDLE | `readyEjectCoinReturnsToIdle` |
+| 9 | READY | `turnCrank` | `gumballs > 1` | IDLE | `readyTurnCrankWithMoreThanOneGumballReturnsToIdle` |
+| 10 | READY | `turnCrank` | `gumballs == 1` | SOLD_OUT | `readyTurnCrankWithLastGumballMovesToSoldOut` |
+| 11 | READY | `refill(n)` | `n > 0` | READY | `readyRefillAddsGumballsAndKeepsReadyState` |
+| 12 | SOLD_OUT | `insertCoin` | — | SOLD_OUT | `soldOutInsertCoinReturnsCoin` |
+| 13 | SOLD_OUT | `ejectCoin` | — | SOLD_OUT | `soldOutEjectCoinIsIgnored` |
+| 14 | SOLD_OUT | `turnCrank` | — | SOLD_OUT | `soldOutTurnCrankIsIgnored` |
+| 15 | SOLD_OUT | `refill(n)` | `n > 0` | IDLE | `soldOutRefillReturnsToIdle` |
+
+`refill(n <= 0)`-ийн өөрчлөлтгүй, `false` үр дүнг `refillRejectsNonPositiveAmountWithoutChangingMachine` тусад нь шалгана. `results/mvn-test-B.txt`-ийн үр дүн: **16 тест, 0 алдаа, BUILD SUCCESS**. Эдгээр тест сонгосон бэлтгэлтэй шилжилтүүдийн үр дүн, буцах утга болон бохины тоолуурыг баталж байна. Харин дурын урт дарааллын бүх инвариантыг батлахгүй; сүүлийн бохь зарах тест `hasCoin`-ийн инвариантыг шалгаагүй тул бүх шилжилтийн тест ногоон хэвээр үлдэж болно.
